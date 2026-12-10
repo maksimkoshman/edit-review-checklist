@@ -1,0 +1,61 @@
+.ChecklistItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-block-size: var(--row-height);
+  padding: 1rem;
+  background: var(--panel);
+}
+
+.ChecklistItem:has(input:checked) {
+  background: #e1ece5;
+  color: #3d5852;
+}
+
+.ChecklistItem input {
+  display: grid;
+  flex: none;
+  place-items: center;
+  appearance: none;
+  opacity: 1;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin: 0.1875rem 0 0;
+  border: 1px solid var(--edge-dark);
+  background: var(--paper);
+  box-shadow: var(--inset);
+  color: #205a47;
+}
+
+.ChecklistItem input:checked::after {
+  display: block;
+  inline-size: 0.65rem;
+  block-size: 0.4rem;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+  content: '';
+  margin-block-start: -2px;
+}
+
+@media (max-width: 40rem) {
+  .ChecklistItem {
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (max-width: 25rem) {
+  .ChecklistItem {
+    padding-block: 0.75rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .ChecklistItem input {
+    appearance: auto;
+  }
+
+  .ChecklistItem input:checked::after {
+    content: none;
+  }
+}

@@ -1,0 +1,48 @@
+.Filters {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  padding-inline: 4px;
+}
+
+.Filters button {
+  min-block-size: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--edge-dark);
+  border-bottom: 0;
+  background: linear-gradient(#e8e8df, #c3c7c3);
+  box-shadow:
+    inset 1px 1px var(--highlight),
+    inset -1px 0 var(--edge);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.Filters button:hover {
+  background: #efefe7;
+}
+
+.Filters button[aria-pressed='true'] {
+  position: relative;
+  border-top: 3px solid var(--blue);
+  padding-block-start: calc(0.5rem - 2px);
+  background: var(--paper);
+  color: var(--blue);
+}
+
+.Filters button[aria-pressed='true']::after {
+  position: absolute;
+  inset: auto 1px -1px;
+  height: 1px;
+  background: var(--paper);
+  content: '';
+}
+
+@media (forced-colors: active) {
+  .Filters button[aria-pressed='true'] {
+    border-top-color: Highlight;
+    text-decoration: underline;
+  }
+}

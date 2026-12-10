@@ -1,184 +1,209 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+:root {
+  color-scheme: light;
+  --desktop: #146f72;
+  --frame: #d5d5cd;
+  --panel: #fafaf3;
+  --paper: #fffef8;
+  --text: #222943;
+  --muted: #515a66;
+  --blue: #263e91;
+  --highlight: #fffef8;
+  --edge: #8b8d89;
+  --edge-dark: #535963;
+  --raised: inset 1px 1px var(--highlight), inset -1px -1px var(--edge);
+  --inset: inset 1px 1px var(--edge), inset -1px -1px var(--highlight);
 }
 
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+* {
+  box-sizing: border-box;
 }
 
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
+body {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: clamp(0.75rem, 4vw, 3rem);
   place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+  background:
+    radial-gradient(
+        circle at 1px 1px,
+        rgb(0 41 54 / 18%) 0.65px,
+        transparent 0.85px
+      )
+      0 0 / 4px 4px,
+    radial-gradient(ellipse at 30% 12%, #298d83, var(--desktop) 57%, #0b505c);
+  color: var(--text);
+  font:
+    1rem / 1.5 Tahoma,
+    Verdana,
+    sans-serif;
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+button,
+input {
+  font: inherit;
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
+:focus-visible {
   position: relative;
-  width: 100%;
+  z-index: 1;
+  outline: 2px dotted var(--blue);
+  outline-offset: 3px;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+::selection {
+  background: var(--blue);
+  color: white;
+}
+
+.checklist {
+  width: min(100%, 46rem);
+  padding: 4px;
+  border: 1px solid #3e4955;
+  background: var(--frame);
+  box-shadow:
+    var(--raised),
+    8px 13px 27px rgb(0 35 47 / 36%);
+}
+
+.title-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem clamp(0.875rem, 4vw, 1.75rem);
+  border: 1px solid #243775;
+  background: linear-gradient(100deg, #222d76, #3358ab);
+  box-shadow: inset 1px 1px #667ac1;
+  color: white;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.125rem, 3vw, 1.5rem);
+  line-height: 1.23;
+}
+
+.clipboard {
+  position: relative;
+  flex: none;
+  inline-size: 1.125rem;
+  block-size: 1.3125rem;
+  margin-block-start: 3px;
+  border: 2px solid #e2b66a;
+  outline: 1px solid #17235d;
+  background: #fff4cd;
+}
+
+.clipboard::before {
+  position: absolute;
+  inset: -5px 2px auto;
+  block-size: 5px;
+  border: 1px solid #17235d;
+  background: #ffd17e;
+  content: '';
+}
+
+.clipboard::after {
+  display: block;
+  inline-size: 0.65rem;
+  block-size: 0.4rem;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+  content: '';
+}
+
+.clipboard::after {
+  margin: 0.25rem auto 0;
+  color: var(--blue);
+}
+
+.checklist-body {
+  padding: clamp(0.875rem, 4vw, 1.75rem);
+}
+
+.checklist-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-block-start: 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--edge);
+  background: #cdcec6;
+  box-shadow: var(--inset);
+}
+
+.checklist-count {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.checklist-count strong {
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.checklist-progress {
+  --track: #e9eae1;
+  --progress-width: 7.75rem;
+  --segment-width: calc((var(--progress-width) - 4px) / 3);
+  --segment-gaps: linear-gradient(
+      90deg,
+      transparent calc(100% - 2px),
+      #b7b9b0 0
+    )
+    left / var(--segment-width) 100% repeat-x;
+  --segments: var(--segment-gaps), linear-gradient(#5672bf, var(--blue));
+  appearance: none;
+  inline-size: var(--progress-width);
+  block-size: 0.875rem;
+  padding: 1px;
+  border: 1px solid var(--edge-dark);
+  background:
+    var(--segment-gaps) content-box,
+    var(--track);
+  color: var(--blue);
+}
+
+.checklist-progress::-webkit-progress-bar {
+  background: var(--segment-gaps), var(--track);
+}
+
+.checklist-progress::-webkit-progress-value {
+  background: var(--segments);
+}
+
+.checklist-progress::-moz-progress-bar {
+  background: var(--segments);
+}
+
+@media (max-width: 40rem) {
+  body {
+    place-items: start center;
+    padding-block-start: clamp(1.25rem, 10svh, 4rem);
+  }
+}
+
+@media (max-width: 25rem) {
+  body {
+    padding-block-start: clamp(1.25rem, 5svh, 2.5rem);
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
+  .checklist-status {
+    column-gap: 0.5rem;
+    margin-block-start: 0.75rem;
   }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+
+  .checklist-progress {
+    --progress-width: 4.25rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .checklist-progress {
+    appearance: auto;
   }
 }
