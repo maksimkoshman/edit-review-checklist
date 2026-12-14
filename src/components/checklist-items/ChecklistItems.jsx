@@ -1,24 +1,21 @@
 import ChecklistItem from '../checklist-item/ChecklistItem'
 import styles from './ChecklistItems.module.css'
 
-const ChecklistItems = () => {
+const ChecklistItems = ({ items, setItems }) => {
   return (
     <ul className={styles.ChecklistItems}>
-      <li>
-        <ChecklistItem isChecked>
-          При выборе СБП рассрочка скрывается
-        </ChecklistItem>
-      </li>
-      <li>
-        <ChecklistItem>
-          При переключении на СБП выбор рассрочки сбрасывается
-        </ChecklistItem>
-      </li>
-      <li>
-        <ChecklistItem>
-          При возврате к оплате картой рассрочка снова доступна
-        </ChecklistItem>
-      </li>
+      {items.map((item) => (
+        <li key={item.id}>
+          <ChecklistItem
+            id={item.id}
+            isChecked={item.isChecked}
+            items={items}
+            setItems={setItems}
+          >
+            {item.text}
+          </ChecklistItem>
+        </li>
+      ))}
     </ul>
   )
 }

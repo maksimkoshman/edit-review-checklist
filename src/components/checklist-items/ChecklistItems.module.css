@@ -9,6 +9,18 @@
   box-shadow: var(--inset);
 }
 
+.ChecklistItems--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+
 .ChecklistItems li:not([hidden]) ~ li:not([hidden]) {
   border-top: 1px solid #d6d9d3;
+}
+
+.ChecklistItems__text {
+  padding: 0.5rem 0.75rem;
+  margin: 0;
 }

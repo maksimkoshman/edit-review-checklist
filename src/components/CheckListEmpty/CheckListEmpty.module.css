@@ -1,0 +1,14 @@
+.CheckListEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --row-height: 3.625rem;
+  list-style: none;
+  min-block-size: calc(3 * var(--row-height) + 6px);
+  margin: 0;
+  padding: 1px;
+  border: 1px solid var(--edge-dark);
+  background: var(--paper);
+  box-shadow: var(--inset);
+  color: var(--muted);
+}
